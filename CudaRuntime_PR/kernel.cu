@@ -53,6 +53,9 @@ int main()
         }
     }
 
+    outFile.close();
+
+    checkCudaErrors(cudaFree(frameBuffer));
 
     return 0;
 }
