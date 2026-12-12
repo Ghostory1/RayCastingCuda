@@ -5,19 +5,36 @@
 #include <stdio.h>
 #include "checkCuda.h"
 #include "Vec3.h"
+#include "Ray.h"
 #include <fstream>
-__global__ void render(Color* frameBuffer, int maxX, int maxY)
+__device__ Color RayColor(const Ray& r)
+{
+    Vec3 unitDirection = UnitVector(r.Direction());
+    double t = 0.5 * (unitDirection.Y() + 1.0);
+
+    // 아래(흰색) -> 위 (하늘색) 보간
+    return (1.0 - t) * Color(1.0, 1.0, 1.0)
+        + t * Color(0.5, 0.7, 1.0);
+}
+__global__ void render(Color* frameBuffer, int maxX, int maxY, Vec3 lowerLeftCorner, Vec3 horizontal, Vec3 vertical, Vec3 origin)
 {
     int i = threadIdx.x + blockIdx.x * blockDim.x;
     int j = threadIdx.y + blockIdx.y * blockDim.y;
     if (i >= maxX || j >= maxY) return;
 
     int pixelIndex = j * maxX + i;
-    frameBuffer[pixelIndex] = Color(
-        double(i) / double(maxX),
-        double(j) / double(maxY),
-        0.2);
+    
+    double u = double(i) / double(maxX);
+    double v = double(j) / double(maxY);
+
+    // 주의 direction은 "화면상의 점 - origin " 형태가 보통 더 명확
+    Vec3 direction = lowerLeftCorner + u * horizontal + v * vertical - origin;
+    Ray r(origin, direction);
+
+    frameBuffer[pixelIndex] = RayColor(r);
 }
+
+
 int main()
 {
     const int imageWidth = 1440;
@@ -37,7 +54,7 @@ int main()
     size_t frameBufferSize = numPixels * sizeof(Color);
     checkCudaErrors(cudaMallocManaged((void**) & frameBuffer, frameBufferSize));
 
-    render << <blocks, threads >> > (frameBuffer, imageWidth, imageHeight);
+    render << <blocks, threads >> > (frameBuffer, imageWidth, imageHeight,Vec3(-2,-1,-1),Vec3(4,0,0),Vec3(0,2,0),Vec3(0,0,0));
     checkCudaErrors(cudaGetLastError());
     checkCudaErrors(cudaDeviceSynchronize());
 
