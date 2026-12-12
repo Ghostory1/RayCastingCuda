@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{B9927A96-2149-21EB-3377-7968A0EC2552}|CudaRuntime_PR\\CudaRuntime_PR.vcxproj|solutionrelative:CudaRuntime_PR\\kernel.cu||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{B9927A96-2149-21EB-3377-7968A0EC2552}|CudaRuntime_PR\\CudaRuntime_PR.vcxproj|C:\\Users\\ume65\\OneDrive\\\uBC14\uD0D5 \uD654\uBA74\\Cuda\\CudaRuntime_PR\\CudaRuntime_PR\\Vec3.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{B9927A96-2149-21EB-3377-7968A0EC2552}|CudaRuntime_PR\\CudaRuntime_PR.vcxproj|solutionrelative:CudaRuntime_PR\\Vec3.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B9927A96-2149-21EB-3377-7968A0EC2552}|CudaRuntime_PR\\CudaRuntime_PR.vcxproj|C:\\Users\\ume65\\OneDrive\\\uBC14\uD0D5 \uD654\uBA74\\Cuda\\CudaRuntime_PR\\CudaRuntime_PR\\checkCuda.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{B9927A96-2149-21EB-3377-7968A0EC2552}|CudaRuntime_PR\\CudaRuntime_PR.vcxproj|solutionrelative:CudaRuntime_PR\\checkCuda.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
@@ -18,11 +22,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "Vec3.h",
+              "DocumentMoniker": "C:\\Users\\ume65\\OneDrive\\\uBC14\uD0D5 \uD654\uBA74\\Cuda\\CudaRuntime_PR\\CudaRuntime_PR\\Vec3.h",
+              "RelativeDocumentMoniker": "CudaRuntime_PR\\Vec3.h",
+              "ToolTip": "C:\\Users\\ume65\\OneDrive\\\uBC14\uD0D5 \uD654\uBA74\\Cuda\\CudaRuntime_PR\\CudaRuntime_PR\\Vec3.h",
+              "RelativeToolTip": "CudaRuntime_PR\\Vec3.h",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAHsAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-12T05:01:38.129Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "checkCuda.h",
               "DocumentMoniker": "C:\\Users\\ume65\\OneDrive\\\uBC14\uD0D5 \uD654\uBA74\\Cuda\\CudaRuntime_PR\\CudaRuntime_PR\\checkCuda.h",
               "RelativeDocumentMoniker": "CudaRuntime_PR\\checkCuda.h",
@@ -30,8 +47,7 @@
               "RelativeToolTip": "CudaRuntime_PR\\checkCuda.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-11T14:26:52.468Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-11T14:26:52.468Z"
             },
             {
               "$type": "Document",
@@ -41,7 +57,7 @@
               "RelativeDocumentMoniker": "CudaRuntime_PR\\kernel.cu",
               "ToolTip": "C:\\Users\\ume65\\OneDrive\\\uBC14\uD0D5 \uD654\uBA74\\Cuda\\CudaRuntime_PR\\CudaRuntime_PR\\kernel.cu",
               "RelativeToolTip": "CudaRuntime_PR\\kernel.cu",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAADEAAAAqAAAAAAAAAA==",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAAC4AAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
               "WhenOpened": "2026-12-11T13:00:39.126Z",
               "EditorCaption": ""

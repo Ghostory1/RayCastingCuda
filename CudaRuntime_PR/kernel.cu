@@ -4,17 +4,19 @@
 
 #include <stdio.h>
 #include "checkCuda.h"
+#include "Vec3.h"
 #include <fstream>
-__global__ void render(float* frameBuffer, int maxX, int maxY)
+__global__ void render(Color* frameBuffer, int maxX, int maxY)
 {
     int i = threadIdx.x + blockIdx.x * blockDim.x;
     int j = threadIdx.y + blockIdx.y * blockDim.y;
     if (i >= maxX || j >= maxY) return;
 
-    int pixelIndex = j * maxX * 3 + i * 3;
-    frameBuffer[pixelIndex + 0] = float(i) / float(maxX);
-    frameBuffer[pixelIndex + 1] = float(j) / float(maxY);
-    frameBuffer[pixelIndex + 2] = 0.2f;
+    int pixelIndex = j * maxX + i;
+    frameBuffer[pixelIndex] = Color(
+        double(i) / double(maxX),
+        double(j) / double(maxY),
+        0.2);
 }
 int main()
 {
@@ -30,8 +32,9 @@ int main()
         (imageHeight + blockHeight - 1) / blockHeight
     );
 
-    float* frameBuffer = nullptr;
-    size_t frameBufferSize = 3 * size_t(imageWidth) * size_t(imageHeight) * sizeof(float);
+    Color* frameBuffer = nullptr;
+    size_t numPixels = size_t(imageWidth) * size_t(imageHeight);
+    size_t frameBufferSize = numPixels * sizeof(Color);
     checkCudaErrors(cudaMallocManaged((void**) & frameBuffer, frameBufferSize));
 
     render << <blocks, threads >> > (frameBuffer, imageWidth, imageHeight);
@@ -45,10 +48,11 @@ int main()
     {
         for (int i = 0; i < imageWidth; ++i)
         {
-            size_t pixelIndex = size_t(j) * size_t(imageWidth) * 3 + size_t(i) * 3;
-            int ir = int(255.99f * frameBuffer[pixelIndex + 0]);
-            int ig = int(255.99f * frameBuffer[pixelIndex + 1]);
-            int ib = int(255.99f * frameBuffer[pixelIndex + 2]);
+            size_t pixelIndex = size_t(j) * size_t(imageWidth) + size_t(i);
+            Color col = frameBuffer[pixelIndex];
+            int ir = int(255.99f * col.X());
+            int ig = int(255.99f * col.Y());
+            int ib = int(255.99f * col.Z());
             outFile << ir << " " << ig << " " << ib << "\n";
         }
     }
